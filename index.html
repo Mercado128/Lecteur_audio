@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lecteur Audio Mercado</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <!-- Background image -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="brand__dot"></span>
+        <div>
+          <div class="brand__title">Lecteur Audio Mercado</div>
+          <div class="brand__sub">Audio Player</div>
+        </div>
+      </div>
+
+      <div class="pill">
+        <span class="pill__led"></span>
+        <span class="pill__text" id="statusText">Prêt</span>
+      </div>
+    </header>
+
+    <section class="player">
+      <div class="player__glow" aria-hidden="true"></div>
+
+      <div class="left">
+        <div class="cover">
+          <img id="coverImg" src="./assets/cover.jpg" alt="Pochette" onerror="this.style.display='none'">
+          <div class="cover__fallback">COVER</div>
+          <div class="cover__ring"></div>
+        </div>
+
+        <div class="meta">
+          <div class="meta__title blur-text" id="trackTitle">Track — Demo</div>
+          <div class="meta__artist" id="trackArtist">Artiste — Inconnu</div>
+        </div>
+
+        <div class="badges">
+          <span class="badge">RED</span>
+          <span class="badge badge--alt">DARK</span>
+          <span class="badge">GLOW</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="controls">
+          <button class="btn btn--ghost" id="btnBack" title="Reculer 10s">⟲ 10s</button>
+
+          <button class="btn btn--primary" id="btnPlay" title="Lecture / Pause">
+            <span id="playIcon">▶</span>
+          </button>
+
+          <button class="btn btn--ghost" id="btnFwd" title="Avancer 10s">10s ⟳</button>
+        </div>
+
+        <div class="timeline">
+          <div class="time" id="timeCur">0:00</div>
+
+          <div class="bar" id="bar">
+            <div class="bar__fill" id="barFill"></div>
+            <div class="bar__knob" id="barKnob"></div>
+            <div class="bar__shine" aria-hidden="true"></div>
+          </div>
+
+          <div class="time" id="timeDur">0:00</div>
+        </div>
+
+        <div class="bottom">
+          <div class="vol">
+            <div class="vol__label">Volume</div>
+            <input id="vol" type="range" min="0" max="1" step="0.01" value="0.75" />
+          </div>
+
+          <div class="toggles">
+            <button class="toggle" id="btnLoop" title="Boucle">
+              <span class="toggle__dot"></span> Loop
+            </button>
+            <button class="toggle" id="btnMute" title="Muet">
+              <span class="toggle__dot"></span> Mute
+            </button>
+          </div>
+        </div>
+
+        <div class="file">
+          <label class="file__label btn btn--ghost">
+            Charger un audio
+            <input id="fileInput" type="file" accept="audio/*" hidden />
+          </label>
+
+          <div class="file__hint">
+            playlit <code> very</code> dark <code>.</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__left">Motifs + glow + blur text • JS pur</div>
+      <div class="footer__right">v1.0</div>
+    </footer>
+  </main>
+
+  <audio id="audio" preload="metadata">
+    <source src="./assets/track.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="./main.js"></script>
+</body>
+</html>
